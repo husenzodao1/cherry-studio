@@ -120,24 +120,21 @@ function lineIcon(ctx: CanvasRenderingContext2D, name: keyof typeof LINE, x: num
 }
 
 export async function drawCertificate(t: CertificateText): Promise<Blob> {
-  const [brand, ui, serif] = await Promise.all([
-    font('--font-pacifico', 'cursive', t.name + t.brand),
-    font('--font-geologica', 'sans-serif', t.course + t.school),
-    font('--font-lora', 'serif', t.heading)
-  ])
+  // one family, as in the app
+  const ui = await font('--font-geologica', 'sans-serif', t.heading + t.name + t.course + t.school + t.brand)
   const { c, ctx } = await canvas()
   frame(ctx)
   glassPanel(ctx, 120, 330, W - 240, 760)
   lineIcon(ctx, 'award', W / 2, 238, 190)
-  centred(ctx, t.heading, 455, 76, serif, '#5b3a9e', W - 300, 1, 'italic 600')
+  centred(ctx, t.heading, 455, 72, ui, '#5b3a9e', W - 300, 1, '600')
   centred(ctx, t.awardedTo, 545, 34, ui, '#7a6d9e')
-  centred(ctx, t.name, 655, 96, brand, '#6a3fc9', W - 320, 1)
+  centred(ctx, t.name, 655, 88, ui, '#6a3fc9', W - 320, 1, '700')
   centred(ctx, t.forCourse, 755, 34, ui, '#7a6d9e')
   const end = centred(ctx, `«${t.course}»`, 835, 54, ui, '#2a1d4f', W - 320, 2, '600')
   centred(ctx, t.school, end + 80, 36, ui, '#5b3a9e')
   lineIcon(ctx, 'lotus', W / 2, 1064, 120)
   centred(ctx, t.date, 1205, 32, ui, '#4a3c74')
-  centred(ctx, t.brand, 1262, 40, brand, '#7a4fd8')
+  centred(ctx, t.brand, 1262, 36, ui, '#7a4fd8', W - 220, 1, '700')
   return blob(c)
 }
 

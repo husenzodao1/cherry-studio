@@ -56,7 +56,12 @@
 
   --font-ui: var(--font-geologica), 'Geologica', system-ui, sans-serif;
   --font-serif: var(--font-lora), 'Lora', Georgia, serif;
-  --font-brand: var(--font-pacifico), 'Pacifico', var(--font-serif);
+  /* one family everywhere: the brand, the words of the day, the news and the poems speak in the interface's font */
+  --font-brand: var(--font-ui);
+  --font-hand: var(--font-ui);
+  --font-script: var(--font-ui);
+  --font-studio: var(--font-ui);
+  --font-verse: var(--font-ui);
   --font-ar: var(--font-naskh), 'Noto Naskh Arabic', serif;
   --text-scale: 0.9;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -3822,7 +3827,6 @@ button.ai-file-doc { border: 0; font: inherit; cursor: pointer; }
    Every picture that used to be a rendered 3D object is a line icon in the theme's colour, in a soft
    circle of the same colour — the look of the profile list's icons. */
 .hello::before { display: none; }
-.hello-sign { position: absolute; z-index: 1; right: 6px; top: 4px; width: 104px; height: 104px; display: grid; place-items: center; border-radius: 50%;
   color: var(--primary); background: color-mix(in srgb, var(--primary) 9%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent); }
 .pill-ico { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
 .line-ico { flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
@@ -3855,3 +3859,25 @@ button.ai-file-doc { border: 0; font: inherit; cursor: pointer; }
 .attach-ico::after { display: none; }
 .attach-ico svg, .ws-hero-ico svg, .ws-row-ico svg { filter: none; }
 .swatch-current { background: var(--pill) !important; }
+
+/* ---------------------------------------------------------------- one family, plain and minimal
+   The script and handwriting faces are gone: what used them takes the interface's font, upright, with sizes
+   and weights set for it (a sans is wider than a script at the same size). */
+.brand { font-weight: 700; letter-spacing: -0.03em; font-size: clamp(1.9rem, 8.4vw, 2.3rem); line-height: 1.15; }
+.start .brand-wrap .brand { font-size: clamp(2.2rem, 10vw, 2.7rem); line-height: 1.15; }
+.sp-name { font-weight: 700; letter-spacing: -0.03em; font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.15; }
+.profile-head .tag, .mi-name, .chat-joined-name, .ai-shot b { font-weight: 700; letter-spacing: -0.01em; }
+.profile-head .tag { font-size: 0.95rem; }
+.words-label { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.02em; opacity: 0.75; }
+.verse-title, .verse-body, .verse-author, .quote { font-style: normal; }
+.verse-title { font-weight: 600; font-size: 1.12rem; }
+.verse-body { font-weight: 400; font-size: 1rem; line-height: 1.55; }
+.verse-author { font-size: 0.86rem; }
+.verse-card::before { display: none; }
+.quote { font-size: 1.05em; font-weight: 500; }
+.ps-ink { font-weight: 600; font-size: clamp(1.5rem, 7vw, 1.9rem); letter-spacing: -0.02em; }
+.lens-line { font-weight: 600; font-size: clamp(1.3rem, 6vw, 1.6rem); letter-spacing: -0.02em; }
+.night-title { font-weight: 700; font-size: 1.8rem; letter-spacing: -0.02em; }
+.night-text { font-weight: 400; font-size: 1.1rem; line-height: 1.45; }
+.wl-num { font-weight: 700; font-size: clamp(2.8rem, 14vw, 3.6rem); }
+.wl-sign { font-weight: 700; font-size: 1.2rem; }

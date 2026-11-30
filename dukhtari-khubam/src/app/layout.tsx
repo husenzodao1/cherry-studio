@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Caveat, Cormorant, Great_Vibes, Geologica, Lora, Monsieur_La_Doulaise, Noto_Naskh_Arabic, Pacifico } from 'next/font/google'
+import { Geologica, Lora, Noto_Naskh_Arabic } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { Backdrop } from '@/web/components/Backdrop'
@@ -11,16 +11,7 @@ import './globals.css'
 // Glyph coverage for ӣ қ ғ ҳ ҷ ӯ verified for these families (Manrope lacks them).
 const geologica = Geologica({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-geologica', display: 'swap' })
 const lora = Lora({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], style: ['normal', 'italic'], variable: '--font-lora', display: 'swap' })
-// Brush script for the name "LifeHub"; covers ӣ қ ғ ҳ ҷ ӯ (checked against its cmap).
-// handwriting for the words of the day
-const caveat = Caveat({ subsets: ['cyrillic', 'cyrillic-ext', 'latin'], weight: ['500', '700'], variable: '--font-hand', display: 'swap' })
-const pacifico = Pacifico({ subsets: ['cyrillic', 'cyrillic-ext', 'latin'], weight: '400', variable: '--font-pacifico', display: 'swap' })
-// the studio's signature over the profile photo: a fine, hard-to-read copperplate (Latin only)
-const studio = Monsieur_La_Doulaise({ subsets: ['latin'], weight: '400', variable: '--font-studio', display: 'swap', preload: false })
-// the name on the opening screen: a fine, flowing calligraphy
-const script = Great_Vibes({ subsets: ['cyrillic', 'latin'], weight: '400', variable: '--font-script', display: 'block' })
-// poems in the "Garden of verse" tile: a literary italic with the Tajik letters
-const verse = Cormorant({ subsets: ['cyrillic', 'cyrillic-ext', 'latin'], style: ['italic'], weight: ['500', '600'], variable: '--font-verse', display: 'swap', preload: false })
+// One family for the whole interface (Geologica); Lora only inside documents. No script or handwriting fonts.
 // Persian and Dari script is only needed when those languages are chosen: do not preload it for everyone.
 const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], variable: '--font-naskh', display: 'swap', preload: false })
 
@@ -56,7 +47,7 @@ const boot = `try{var dm=navigator.deviceMemory,hc=navigator.hardwareConcurrency
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru" data-theme="light" data-palette="peach" className={`${geologica.variable} ${lora.variable} ${pacifico.variable} ${caveat.variable} ${naskh.variable} ${studio.variable} ${verse.variable} ${script.variable}`} suppressHydrationWarning>
+    <html lang="ru" data-theme="light" data-palette="peach" className={`${geologica.variable} ${lora.variable} ${naskh.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

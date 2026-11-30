@@ -51,7 +51,7 @@ function WaveText({ text }: { text: string }) {
 }
 
 export default function Home() {
-  const { t, mode } = usePrefs()
+  const { t } = usePrefs()
   const { bundle, loading, offlineEmpty } = useContent()
   const { learner, progress } = useLearner()
   const [hour, setHour] = useState<number | null>(null)
@@ -103,8 +103,6 @@ export default function Home() {
           <p className="greet">{hour === null ? ' ' : `${t(greetingKey(hour))}${name ? `, ${name}` : ''}!`}</p>
           <h1 className="h-hero motto"><WaveText text={t('home.motto')} />{'\u00a0'}<span className="bf-anchor" aria-hidden="true" /></h1>
         </div>
-        {/* the mode's sign as a line drawing: a lotus for girls, a gem for boys */}
-        <span className="hello-sign bloom-in" aria-hidden="true"><Icon name={mode === 'boy' ? 'gem' : 'lotus'} size={56} strokeWidth={1.4} /></span>
       </section>
 
       {cont ? (
