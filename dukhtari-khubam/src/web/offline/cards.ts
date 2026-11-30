@@ -4,7 +4,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core'
 
 import { formatCode } from '@/lib/progress'
 
-import { ART } from '../art'
+import { LINE } from '../components/iconLines'
 
 /**
  * Pictures made on the phone and saved or shared as PNG: the course certificate and the personal code
@@ -20,15 +20,6 @@ async function font(variable: string, fallback: string, sample: string) {
   const family = getComputedStyle(document.documentElement).getPropertyValue(variable).trim() || fallback
   await document.fonts.load(`48px ${family}`, sample).catch(() => undefined)
   return family
-}
-
-function image(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = reject
-    img.src = src
-  })
 }
 
 function backdrop(ctx: CanvasRenderingContext2D) {
@@ -111,26 +102,40 @@ export interface CertificateText {
   name: string; course: string; school: string; date: string
 }
 
+/** One of the app's line icons drawn on the card (no 3D art): centred at (x, y), `size` px wide. */
+function lineIcon(ctx: CanvasRenderingContext2D, name: keyof typeof LINE, x: number, y: number, size: number) {
+  const k = size / 24
+  ctx.save()
+  ctx.translate(x - size / 2, y - size / 2)
+  ctx.scale(k, k)
+  ctx.lineWidth = 1.5
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = '#7a4fd8'
+  for (const m of LINE[name].matchAll(/<path d="([^"]+)"|<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g)) {
+    if (m[1]) ctx.stroke(new Path2D(m[1]))
+    else { ctx.beginPath(); ctx.arc(Number(m[2]), Number(m[3]), Number(m[4]), 0, Math.PI * 2); ctx.stroke() }
+  }
+  ctx.restore()
+}
+
 export async function drawCertificate(t: CertificateText): Promise<Blob> {
   const [brand, ui, serif] = await Promise.all([
     font('--font-pacifico', 'cursive', t.name + t.brand),
     font('--font-geologica', 'sans-serif', t.course + t.school),
     font('--font-lora', 'serif', t.heading)
   ])
-  const [flower, lotus, leaves, crystals] = await Promise.all([image(ART.flower.src), image(ART.lotus.src), image(ART.leaves.src), image(ART.crystals.src)])
   const { c, ctx } = await canvas()
-  ctx.drawImage(leaves, -40, 760, 300, 385)
-  ctx.drawImage(crystals, W - 210, 860, 190, 288)
   frame(ctx)
   glassPanel(ctx, 120, 330, W - 240, 760)
-  ctx.drawImage(flower, W / 2 - 260, 70, 520, 335)
+  lineIcon(ctx, 'award', W / 2, 238, 190)
   centred(ctx, t.heading, 455, 76, serif, '#5b3a9e', W - 300, 1, 'italic 600')
   centred(ctx, t.awardedTo, 545, 34, ui, '#7a6d9e')
   centred(ctx, t.name, 655, 96, brand, '#6a3fc9', W - 320, 1)
   centred(ctx, t.forCourse, 755, 34, ui, '#7a6d9e')
   const end = centred(ctx, `«${t.course}»`, 835, 54, ui, '#2a1d4f', W - 320, 2, '600')
   centred(ctx, t.school, end + 80, 36, ui, '#5b3a9e')
-  ctx.drawImage(lotus, W / 2 - 90, 990, 180, 148)
+  lineIcon(ctx, 'lotus', W / 2, 1064, 120)
   centred(ctx, t.date, 1205, 32, ui, '#4a3c74')
   centred(ctx, t.brand, 1262, 40, brand, '#7a4fd8')
   return blob(c)

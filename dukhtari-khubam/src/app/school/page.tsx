@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { Suspense, useState, type CSSProperties } from 'react'
 
-import { SCHOOL_ART } from '@/web/art'
+import { schoolIcon } from '@/web/art'
 import { Header } from '@/web/components/Header'
 import { Icon } from '@/web/components/Icon'
 import { Empty, Loading } from '@/web/components/States'
@@ -32,7 +32,6 @@ function School() {
   const courses = s.courses.map((c) => ({ ...c, progress: courseProgress(bundle, progress, c.id) }))
   const totals = courses.reduce((acc, c) => ({ completed: acc.completed + c.progress.completed, total: acc.total + c.progress.total }), { completed: 0, total: 0 })
   const pct = totals.total ? Math.round((totals.completed * 100) / totals.total) : 0
-  const icon = s.icon?.url ? { src: s.icon.url } : SCHOOL_ART[s.slug]
   // where "continue" leads: the first unfinished lesson of the first unfinished course
   const next = courses.flatMap((c) => courseLessonIds(bundle, c.id)).find((id) => !progress.lessons[id]?.done)
 
@@ -53,7 +52,7 @@ function School() {
             <circle className="ring-fill" cx="100" cy="100" r="93" pathLength={100} strokeDasharray={`${pct} 100`} />
           </svg>
           <span className="school-ring-glow" aria-hidden="true" />
-          {icon ? <img src={icon.src} alt="" decoding="async" /> : null}
+          <span className="school-hero-ico" aria-hidden="true"><Icon name={schoolIcon(s.slug, s.title)} size={44} strokeWidth={1.4} /></span>
           <span className="school-ring-pct">{pct}%</span>
         </div>
         <p className="school-hero-meta">

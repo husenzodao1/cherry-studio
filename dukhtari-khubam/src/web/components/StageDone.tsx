@@ -69,7 +69,7 @@ export function StageDone({ course, school, onClose }: { course: string; school:
   return createPortal(
     <div className="stage-done" role="dialog" aria-modal="true" aria-label={t('done.title')}>
       <button type="button" className="stage-done-x" aria-label={t('action.close')} onClick={() => setRating(true)}><Icon name="x" size={18} /></button>
-      <img className="stage-done-art" src="/assets/3d/glass-lotus.webp" alt="" aria-hidden="true" />
+      <span className="line-ico stage-done-art" aria-hidden="true"><Icon name="award" size={48} strokeWidth={1.4} /></span>
       <h2 className="stage-done-title">{t('done.title')}</h2>
       <p className="muted stage-done-sub">{t('done.sub')}</p>
       <div className="stage-done-cert">{url ? <img src={url} alt={t('cert.title')} /> : <Dots />}</div>

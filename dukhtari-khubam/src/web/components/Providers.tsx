@@ -22,7 +22,6 @@ import { PullSignature } from './PullSignature'
 import { HeyWake } from './HeyWake'
 import { PlanNudge, PlanProvider } from '../plans'
 import { ScreenFit } from './ScreenFit'
-import { Butterflies } from './Butterfly'
 import { Dock } from './Dock'
 import { MahliyoCall } from './MahliyoCall'
 import { ScreenGuard } from './ScreenGuard'
@@ -127,12 +126,6 @@ function OfflineNote() {
   return null
 }
 
-/** Butterflies for the page being shown (a new set on every page); none in boys' mode. */
-function PageButterflies() {
-  const path = usePathname() ?? '/'
-  const { mode } = usePrefs()
-  return mode === 'boy' ? null : <Butterflies key={path} path={path} />
-}
 
 /**
  * Girls' or boys' mode follows the profile: the profile's choice (kept with the account) is the phone's;
@@ -165,7 +158,6 @@ export function Providers({ children }: { children: ReactNode }) {
             <ForAge>
               <GenderSync />
               <Gate>{children}</Gate>
-              <PageButterflies />
               <Dock />
               <MahliyoCall />
               <ScreenGuard />

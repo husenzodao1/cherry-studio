@@ -1,18 +1,19 @@
 'use client'
 
 import type { Plan } from '@/lib/plans'
+import type { IconName } from '@/web/components/Icon'
 
 /**
  * The plans' newer features she has opened at least once (kept on this phone): those she has not are offered
  * on the home screen ("Also try the new features: …") until she does, or closes the offer for a while.
  */
 
-export interface NewFeature { id: string; href: string; emoji: string; label: string; plan: Exclude<Plan, 'free'> }
+export interface NewFeature { id: string; href: string; icon: IconName; label: string; plan: Exclude<Plan, 'free'> }
 export const NEW_FEATURES: NewFeature[] = [
-  { id: 'hey', href: '/hey', emoji: '🎙️', label: 'pw.row_hey', plan: 'standard' },
-  { id: 'workspace', href: '/workspace', emoji: '🎓', label: 'pw.row_workspace', plan: 'premium' },
-  { id: 'navigate', href: '/navigate', emoji: '🧭', label: 'pw.row_navigate', plan: 'premium' },
-  { id: 'telegram', href: '/telegram', emoji: '✈️', label: 'pw.row_telegram', plan: 'premium' }
+  { id: 'hey', href: '/hey', icon: 'mic', label: 'pw.row_hey', plan: 'standard' },
+  { id: 'workspace', href: '/workspace', icon: 'graduation-cap', label: 'pw.row_workspace', plan: 'premium' },
+  { id: 'navigate', href: '/navigate', icon: 'compass', label: 'pw.row_navigate', plan: 'premium' },
+  { id: 'telegram', href: '/telegram', icon: 'send', label: 'pw.row_telegram', plan: 'premium' }
 ]
 const KEY = 'dk.tried'
 const HIDDEN = 'dk.tried-hidden'

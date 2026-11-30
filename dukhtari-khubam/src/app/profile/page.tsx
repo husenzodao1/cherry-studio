@@ -18,29 +18,9 @@ import { PhotoSheet } from '@/web/components/PhotoEditor'
 import { isDarkTheme, usePrefs } from '@/web/prefs'
 import { emojify } from '@/web/components/Emoji'
 
-/** Small filled glyphs for the three numbers, drawn white on a coloured orb. */
+/** The three numbers' signs: line icons in the theme's colour (no 3D orbs). */
 function StatGlyph({ kind }: { kind: 'courses' | 'achievements' | 'streak' }) {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {kind === 'courses' ? (
-        <>
-          <path d="M12 6.6C10 5 7.1 4.6 4 5.2v12.7c3-.5 5.9-.1 8 1.4z" fill="#fff" />
-          <path d="M12 6.6c2-1.6 4.9-2 8-1.4v12.7c-3-.5-5.9-.1-8 1.4z" fill="#fff" opacity="0.72" />
-        </>
-      ) : kind === 'achievements' ? (
-        <>
-          <path d="M7.6 2.6h3.2l1.7 5.2H9.3zM16.4 2.6h-3.2l-1.7 5.2h3.2z" fill="#fff" opacity="0.72" />
-          <circle cx="12" cy="14.6" r="6" fill="#fff" />
-          <path d="m12 11.4 1 2 2.2.3-1.6 1.6.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.6 2.2-.3z" fill="var(--stat-b)" />
-        </>
-      ) : (
-        <>
-          <path d="M12 21.4c-4 0-6.6-2.7-6.6-6.3 0-3.5 2.5-5.6 4.1-7.8.6 1.6 1.6 2.7 2.8 3.1.3-2.9 1.6-5.3 3.5-7.4.6 3.5 4 5.5 4 10.3 0 4.6-3.1 8.1-7.8 8.1z" fill="#fff" />
-          <path d="M12 21.4c-2 0-3.3-1.4-3.3-3.2 0-1.8 1.3-2.8 2.2-4 .4.9.9 1.4 1.5 1.6.2-1.5 1-2.8 1.9-3.8.4 1.9 2 3 2 5.5 0 2.4-1.6 3.9-4.3 3.9z" fill="var(--stat-b)" opacity="0.85" />
-        </>
-      )}
-    </svg>
-  )
+  return <Icon name={kind === 'courses' ? 'book-open-text' : kind === 'achievements' ? 'award' : 'flame'} size={22} />
 }
 
 /** The avatar with a camera badge; a tap opens the choices: change, take a new one, or remove it. */
@@ -108,7 +88,6 @@ export default function Profile() {
       </header>
       <div className="profile-head">
         {/* the studio's signature, large and faint in the background behind the head */}
-        <span className="studio-ghost" aria-hidden="true">Gratorslab</span>
         <ProfilePhoto name={learner.name} />
         <h1 className="h-page" style={{ marginTop: 10 }}>{emojify(learner.name)}</h1>
         <span className={`tag plan-pill is-${plan}`}>
@@ -129,14 +108,13 @@ export default function Profile() {
       </div>
 
       <div className="glass menu" style={{ marginTop: 18 }}>
-        <Link href="/sos" className="menu-row"><Icon name="shield" /><span className="grow">{t('sos.title')}</span><Icon name="forward" size={18} /></Link>
-        <Link href="/friends" className="menu-row"><Icon name="smile" /><span className="grow">{t('social.title')}</span>{me?.requests ? <span className="tag">{me.requests}</span> : null}<Icon name="forward" size={18} /></Link>
-        <Link href="/garden" className="menu-row"><Icon name="sparkle" /><span className="grow">{t('garden.title')}</span><Icon name="forward" size={18} /></Link>
-        <Link href="/review" className="menu-row"><Icon name="check" /><span className="grow">{t('review.title')}</span><Icon name="forward" size={18} /></Link>
-        <Link href="/schools" className="menu-row"><Icon name="chart" /><span className="grow">{t('profile.my_progress')}</span><Icon name="forward" size={18} /></Link>
+        <Link href="/sos" className="menu-row"><Icon name="siren" /><span className="grow">{t('sos.title')}</span><Icon name="forward" size={18} /></Link>
+        <Link href="/friends" className="menu-row"><Icon name="users" /><span className="grow">{t('social.title')}</span>{me?.requests ? <span className="tag">{me.requests}</span> : null}<Icon name="forward" size={18} /></Link>
+        <Link href="/garden" className="menu-row"><Icon name="map" /><span className="grow">{t('garden.title')}</span><Icon name="forward" size={18} /></Link>
+        <Link href="/review" className="menu-row"><Icon name="repeat" /><span className="grow">{t('review.title')}</span><Icon name="forward" size={18} /></Link>
+        <Link href="/schools" className="menu-row"><Icon name="chart-no-axes-column-increasing" /><span className="grow">{t('profile.my_progress')}</span><Icon name="forward" size={18} /></Link>
         <Link href="/saved" className="menu-row"><Icon name="bookmark" /><span className="grow">{t('profile.my_saved')}</span><Icon name="forward" size={18} /></Link>
-        <Link href="/settings" className="menu-row"><Icon name="settings" /><span className="grow">{t('settings.title')}</span><Icon name="forward" size={18} /></Link>
-        <Link href="/settings" className="menu-row"><Icon name="globe" /><span className="grow">{t('settings.language')}</span><span className="val">{LOCALE_LABELS[prefs.locale]}</span><Icon name="forward" size={18} /></Link>
+        <Link href="/settings" className="menu-row"><Icon name="languages" /><span className="grow">{t('settings.language')}</span><span className="val">{LOCALE_LABELS[prefs.locale]}</span><Icon name="forward" size={18} /></Link>
         <div className="menu-row">
           <Icon name="moon" /><span className="grow">{t('profile.night')}</span>
           <button type="button" role="switch" className="switch" aria-checked={dark} aria-label={t('profile.night')}

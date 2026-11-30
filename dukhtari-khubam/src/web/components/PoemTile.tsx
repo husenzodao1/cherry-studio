@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { LiquidGlass } from '../glass/LiquidGlass'
 import { useContent } from '../offline/content'
 import { usePrefs } from '../prefs'
+import { Icon } from './Icon'
 
-export const VERSE_ART = '/assets/3d/verse-garden.webp'
 
 /**
  * "Гулбоғи эҷод" among the schools: a tile like theirs (3D book and quill, name, number of works);
@@ -19,7 +19,7 @@ export function PoemTile({ long = false }: { long?: boolean }) {
   return (
     <Link href="/verse" className={`tile-link${long ? ' tile-long' : ''}`}>
       <LiquidGlass radius={24} bezel={22} refract className="tile tile-wide tile-clear tile-verse">
-        <img className="tile-art" src={VERSE_ART} alt="" aria-hidden="true" decoding="async" />
+        <span className="tile-art tile-ico" aria-hidden="true"><Icon name="feather" size={30} strokeWidth={1.5} /></span>
         <span className="tile-text">
           <span className="tile-title">{t('poem.title')}</span>
           <span className="tile-meta">{t('verse.count').replace('{n}', String(count))}</span>

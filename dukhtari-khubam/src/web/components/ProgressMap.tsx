@@ -38,7 +38,7 @@ function MapLeg({ leg }: { leg: Leg }) {
   return (
     <section className="map-leg">
       <header className="map-head">
-        {leg.icon ? <img src={leg.icon.src} alt="" aria-hidden="true" /> : null}
+        {leg.icon ? <span className="line-ico map-ico" aria-hidden="true"><Icon name={leg.icon} size={20} /></span> : null}
         <b>{emojify(leg.title)}</b>
         <span className="map-count">{leg.done}/{n}</span>
       </header>

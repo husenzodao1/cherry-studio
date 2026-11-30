@@ -18,7 +18,7 @@ function appLink(): string {
 }
 
 /**
- * Two boxes under "About the app": rating the app (a sheet with five 3D faces and a comment, RateSheet)
+ * Two rows under "About the app": rating the app (a sheet with five 3D faces and a comment, RateSheet)
  * and sharing it — the system share sheet lists every way to send
  * it (messengers, SMS, e-mail, Bluetooth, copy…).
  */
@@ -45,16 +45,13 @@ export function RateShare() {
     }
   }
   return (
-    <div className="rate-share">
-      <button type="button" className="glass rate-box" onClick={() => setRating(true)}>
-        <span className="rate-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={18} fill="currentColor" style={{ ['--i' as string]: i }} />)}</span>
-        <b>{t('rate.title')}</b>
-        <span className="row-sub">{t('rate.sub')}</span>
+    <div className="glass menu">
+      {/* two plain rows (no big boxes): rating the app, and sharing it */}
+      <button type="button" className="menu-row" onClick={() => setRating(true)}>
+        <Icon name="star" /><span className="grow">{t('rate.title')}<span className="row-sub">{t('rate.sub')}</span></span><Icon name="forward" size={18} />
       </button>
-      <button type="button" className="glass rate-box" onClick={share}>
-        <span className="share-orb" aria-hidden="true"><Icon name="share" size={20} /></span>
-        <b>{t('share.title')}</b>
-        <span className="row-sub">{t('share.sub')}</span>
+      <button type="button" className="menu-row" onClick={share}>
+        <Icon name="share-2" /><span className="grow">{t('share.title')}<span className="row-sub">{t('share.sub')}</span></span><Icon name="forward" size={18} />
       </button>
       {rating ? <RateSheet onClose={() => setRating(false)} /> : null}
     </div>

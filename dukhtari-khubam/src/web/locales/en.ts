@@ -317,6 +317,7 @@ export const en: Partial<Record<UiKey, string>> = {
   'hey.locked': "“Hey Mahliyo” is in Standard and Premium",
   'hey.phone_only': "“Hey Mahliyo” works only in the phone app.",
   'hey.download_failed': "The model did not download — check the internet and try again.",
+  'settings.security': "Security and privacy",
   'tools.title': "Study",
   'tools.mmt': "NTC",
   'tools.cards': "Cards",

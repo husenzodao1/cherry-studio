@@ -10,7 +10,7 @@ export const SPOTS = {
   'home.profile': 'Home, top left: her round photo — opens the profile',
   'home.download': 'Home, top: the download arrow — keeps the lessons on the phone for use without internet',
   'home.search': 'Home, top right: the magnifier — search lessons and courses',
-  'home.settings': 'Home, top right: the "⋯" button — settings',
+  'home.settings': 'Profile, top right: the gear button — settings (the only way to them)',
   'home.start': 'Home: the "Оғози омӯзиш" / continue card — start or continue a lesson',
   'home.words': 'Home: "Суханҳои рӯз", the words of the day',
   'home.schools': 'Home: "7 оинаи духтар", the row of the seven schools ("Ҳамааш" opens all)',

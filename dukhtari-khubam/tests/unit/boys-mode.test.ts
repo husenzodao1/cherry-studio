@@ -51,11 +51,13 @@ describe("boys' mode", () => {
 })
 
 describe('boys\' pictures and words of the day', () => {
-  it('every boys\' school has its own picture, none of the girls\'', async () => {
-    const { SCHOOL_ART } = await import('@/web/art')
-    for (const slug of ['odobi-umumi', 'pisar-dar-jamiyat', 'khislathoi-mardona', 'farhangi-tojik-pisaron', 'zamoni-muosir', 'odobi-oiladori', 'sakhtihoi-hayot']) {
-      expect(SCHOOL_ART[slug].src).toMatch(/\/school-b-/)
-    }
+  it('every school has a line icon of its subject; within one audience none repeats', async () => {
+    const { schoolIcon } = await import('@/web/art')
+    const boys = ['odobi-umumi', 'pisar-dar-jamiyat', 'khislathoi-mardona', 'farhangi-tojik-pisaron', 'zamoni-muosir', 'odobi-oiladori', 'sakhtihoi-hayot']
+    const girls = ['marifati-dini', 'odob-va-akhloq', 'farhangi-tojik', 'oila-va-munosibatho', 'ilm-va-salomati', 'rushdi-shakhsiyat', 'zindagii-muosir']
+    for (const list of [boys, girls]) expect(new Set(list.map((s) => schoolIcon(s))).size).toBe(list.length)
+    expect(schoolIcon('new-one', 'Забони англисӣ')).toBe('languages')
+    expect(schoolIcon('new-two', 'Something else')).toBe('book-open-text')
   })
   it('poems to girls are known as such; others are not', async () => {
     const { GIRLS_WORDS } = await import('@/web/components/WordsOfDay')

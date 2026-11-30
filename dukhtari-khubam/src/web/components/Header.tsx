@@ -39,7 +39,8 @@ export function Avatar({ name, size = 52 }: { name?: string | null; size?: numbe
       <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.42 }}>
         {photo ? <img src={photo} alt="" /> : letter}
       </span>
-      {plan !== 'free' ? <img className="avatar-crown" src="/assets/3d/crown.webp" alt="" /> : null}
+      {/* a plan: a small flat crown badge on the photo (SRS: a tiny PRO mark, no 3D crown) */}
+      {plan !== 'free' ? <span className="avatar-badge"><Icon name="crown" size={11} strokeWidth={2.2} /></span> : null}
     </span>
   )
 }

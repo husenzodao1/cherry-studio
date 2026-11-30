@@ -1,36 +1,29 @@
-/** 3D art (see public/assets/3d/PROVENANCE.json): rendered with tools/render-assets, the schools' pictures made by the owner. CMS icons override these. */
-export interface Art { src: string; w: number; h: number }
+import type { IconName } from './components/Icon'
 
-const a = (name: string, w: number, h: number): Art => ({ src: `/assets/3d/${name}.webp`, w, h })
-
-export const SCHOOL_ART: Record<string, Art> = {
-  'marifati-dini': a('school-religion', 413, 480),
-  'odob-va-akhloq': a('school-ethics', 458, 387),
-  'farhangi-tojik': a('school-culture', 342, 412),
-  'oila-va-munosibatho': a('school-family', 480, 472),
-  'ilm-va-salomati': a('school-health', 480, 369),
-  'rushdi-shakhsiyat': a('school-growth', 414, 480),
-  'zindagii-muosir': a('school-modern', 378, 326),
-  // the boys' schools (until the panel gives them pictures of their own): navy, blue and gold
-  'odobi-umumi': a('school-b-ethics', 480, 334),
-  'pisar-dar-jamiyat': a('school-b-society', 480, 338),
-  'khislathoi-mardona': a('school-b-character', 452, 480),
-  'farhangi-tojik-pisaron': a('school-b-culture', 480, 492),
-  'zamoni-muosir': a('school-b-modern', 465, 480),
-  'odobi-oiladori': a('school-b-family', 480, 408),
-  'sakhtihoi-hayot': a('school-b-hardship', 480, 451)
+/** Each school's sign: a line icon of its subject (no 3D pictures). */
+export const SCHOOL_ICON: Record<string, IconName> = {
+  'marifati-dini': 'mosque',
+  'odob-va-akhloq': 'hand-heart',
+  'farhangi-tojik': 'mountain-snow',
+  'oila-va-munosibatho': 'house-heart',
+  'ilm-va-salomati': 'heart-pulse',
+  'rushdi-shakhsiyat': 'sprout',
+  'zindagii-muosir': 'rocket',
+  'odobi-umumi': 'graduation-cap',
+  'pisar-dar-jamiyat': 'users',
+  'khislathoi-mardona': 'shield-check',
+  'farhangi-tojik-pisaron': 'mountain-snow',
+  'zamoni-muosir': 'rocket',
+  'odobi-oiladori': 'house',
+  'sakhtihoi-hayot': 'lighthouse'
 }
-
-export const ART = {
-  flower: a('glass-flower', 760, 489),
-  flowerSide: a('glass-flower-side', 560, 300),
-  flowerOpen: a('glass-flower-open', 760, 744),
-  lotus: a('glass-lotus', 620, 510),
-  tulip: a('glass-tulip', 440, 616),
-  leaves: a('glass-leaves', 380, 488),
-  crystals: a('glass-crystals', 380, 575),
-  petals: a('glass-petals', 420, 232),
-  lens: a('glass-lens', 300, 421),
-  bubble: a('glass-bubble', 380, 381),
-  book: a('book-open', 360, 252)
+/** words in a school's name, for a school the panel added later */
+const BY_WORD: [RegExp, IconName][] = [
+  [/дин|ислом|қуръон|намоз|рел/i, 'mosque'], [/одоб|ахлоқ|эт/i, 'hand-heart'], [/фарҳанг|таърих|культур/i, 'mountain-snow'],
+  [/оила|хона|семь/i, 'house-heart'], [/саломат|тиб|илм|здоров|наук/i, 'heart-pulse'], [/рушд|шахсият|рост|личн/i, 'sprout'],
+  [/муосир|замон|технол|соврем/i, 'rocket'], [/ҷамъият|общест/i, 'users'], [/мардона|хислат|характер/i, 'shield-check'],
+  [/сахтӣ|ҳаёт|трудн|жизн/i, 'lighthouse'], [/забон|язык/i, 'languages'], [/санъат|искусс/i, 'palette']
+]
+export function schoolIcon(slug: string, title = ''): IconName {
+  return SCHOOL_ICON[slug] ?? BY_WORD.find(([re]) => re.test(title))?.[1] ?? 'book-open-text'
 }

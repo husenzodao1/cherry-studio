@@ -1,14 +1,13 @@
+import { Icon } from './Icon'
+
 /**
- * A plan's crown: a real 3D crown (rendered, tools/render-assets jobs-crowns.json) turning slowly in its own
- * light — Premium's in gold with rubies and amethysts, Standard's in platinum with sapphires — floating a
- * little, with a soft glow under it and sparkles twinkling round it. No box around it.
+ * A plan's crown: a line crown in a soft circle (no 3D) — Premium's in gold, Standard's in the theme's colour.
+ * The name is kept from the earlier turning 3D crown, so every place that shows a plan still uses it.
  */
-export function CrownSpin({ plan, size = 120, still = false }: { plan: 'standard' | 'premium'; size?: number; still?: boolean }) {
+export function CrownSpin({ plan, size = 120 }: { plan: 'standard' | 'premium'; size?: number; still?: boolean }) {
   return (
-    <span className={`crown-spin is-${plan}${still ? ' is-still' : ''}`} style={{ ['--s' as string]: `${size}px` }} aria-hidden="true">
-      <span className="crown-glow" />
-      <i className="crown-frames" />
-      {still ? null : <><b className="crown-spark s1" /><b className="crown-spark s2" /><b className="crown-spark s3" /><b className="crown-spark s4" /></>}
+    <span className={`crown-line is-${plan}`} style={{ width: size, height: size }} aria-hidden="true">
+      <Icon name="crown" size={Math.round(size * 0.5)} strokeWidth={size > 80 ? 1.3 : 1.6} />
     </span>
   )
 }

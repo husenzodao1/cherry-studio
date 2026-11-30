@@ -1,7 +1,8 @@
 import type { ProgressData } from '@/lib/progress'
 import { lessonTest } from '@/lib/stage'
 
-import { SCHOOL_ART, type Art } from '../art'
+import { schoolIcon } from '../art'
+import type { IconName } from '../components/Icon'
 import type { Bundle } from './content'
 
 /**
@@ -28,7 +29,7 @@ export interface Leg {
   course: string
   title: string
   school: string
-  icon?: Art | { src: string }
+  icon?: IconName
   stops: Stop[]
   done: number
 }
@@ -62,7 +63,7 @@ export function journeyOf(bundle: Bundle | null, progress: ProgressData) {
       })
       legs.push({
         course: id, title: course.title, school: slug,
-        icon: school?.icon?.url ? { src: school.icon.url } : SCHOOL_ART[slug],
+        icon: schoolIcon(slug, school?.title),
         stops, done: stops.filter((s) => s.grade).length
       })
     }

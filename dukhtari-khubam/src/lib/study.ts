@@ -7,13 +7,14 @@
 export const STUDY_TASKS = ['homework', 'problem', 'essay', 'composition', 'languages', 'explain', 'exam'] as const
 export type StudyTask = (typeof STUDY_TASKS)[number]
 
+/** each subject with its line icon (an IconName) */
 export const SUBJECTS = [
-  { id: 'math', emoji: '➗', en: 'mathematics' }, { id: 'algebra', emoji: '🔢', en: 'algebra' }, { id: 'geometry', emoji: '📐', en: 'geometry' },
-  { id: 'physics', emoji: '⚛️', en: 'physics' }, { id: 'chemistry', emoji: '🧪', en: 'chemistry' }, { id: 'biology', emoji: '🧬', en: 'biology' },
-  { id: 'anatomy', emoji: '🫀', en: 'human anatomy' }, { id: 'medicine', emoji: '🩺', en: 'medicine' }, { id: 'history', emoji: '🏛️', en: 'history' },
-  { id: 'literature', emoji: '📚', en: 'literature' }, { id: 'tajik', emoji: '🇹🇯', en: 'Tajik language' }, { id: 'russian', emoji: '🇷🇺', en: 'Russian language' },
-  { id: 'english', emoji: '🇬🇧', en: 'English language' }, { id: 'geography', emoji: '🌍', en: 'geography' }, { id: 'informatics', emoji: '💻', en: 'computer science' },
-  { id: 'economics', emoji: '📈', en: 'economics' }, { id: 'law', emoji: '⚖️', en: 'law' }, { id: 'philosophy', emoji: '🤔', en: 'philosophy' }
+  { id: 'math', icon: 'sigma', en: 'mathematics' }, { id: 'algebra', icon: 'variable', en: 'algebra' }, { id: 'geometry', icon: 'drafting-compass', en: 'geometry' },
+  { id: 'physics', icon: 'atom', en: 'physics' }, { id: 'chemistry', icon: 'flask-conical', en: 'chemistry' }, { id: 'biology', icon: 'dna', en: 'biology' },
+  { id: 'anatomy', icon: 'person-standing', en: 'human anatomy' }, { id: 'medicine', icon: 'stethoscope', en: 'medicine' }, { id: 'history', icon: 'landmark', en: 'history' },
+  { id: 'literature', icon: 'book-marked', en: 'literature' }, { id: 'tajik', icon: 'scroll-text', en: 'Tajik language' }, { id: 'russian', icon: 'book-a', en: 'Russian language' },
+  { id: 'english', icon: 'languages', en: 'English language' }, { id: 'geography', icon: 'globe', en: 'geography' }, { id: 'informatics', icon: 'laptop', en: 'computer science' },
+  { id: 'economics', icon: 'trending-up', en: 'economics' }, { id: 'law', icon: 'scale', en: 'law' }, { id: 'philosophy', icon: 'brain', en: 'philosophy' }
 ] as const
 export type SubjectId = (typeof SUBJECTS)[number]['id']
 export const SUBJECT_IDS = SUBJECTS.map((s) => s.id) as [SubjectId, ...SubjectId[]]

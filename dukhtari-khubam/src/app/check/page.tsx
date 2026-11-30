@@ -121,7 +121,7 @@ export default function CheckPage() {
                 <div className="study-row" role="group" aria-label={t('ai.study_subject')}>
                   {SUBJECTS.map((x) => (
                     <button key={x.id} type="button" className="study-chip" aria-pressed={subject === x.id}
-                      onClick={() => setSubject(subject === x.id ? undefined : x.id)}><span aria-hidden="true">{x.emoji}</span>{t(`study.sub_${x.id}` as 'study.sub_math')}</button>
+                      onClick={() => setSubject(subject === x.id ? undefined : x.id)}><Icon name={x.icon} size={15} aria-hidden="true" />{t(`study.sub_${x.id}` as 'study.sub_math')}</button>
                   ))}
                 </div>
                 <textarea className="input" rows={2} maxLength={1000} value={task} placeholder={t('check.task')} aria-label={t('check.task')} onChange={(e) => setTask(e.target.value)} />

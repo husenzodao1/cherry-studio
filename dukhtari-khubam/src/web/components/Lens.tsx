@@ -16,8 +16,6 @@ const R = 21 // radius of the glass, px
 const CENTRE = 2.05 // magnification in the middle
 const EDGE = 1.05 // magnification at the rim
 const PERIOD = 5.2 // s for a sweep there and back
-// where the hole of the rendered rim sits in magnifier.webp (fractions of its width), and its radius
-const IMG = { cx: 273 / 742, cy: 270 / 742, r: 228 / 742 }
 
 const smooth = (u: number) => u * u * (3 - 2 * u)
 
@@ -26,7 +24,7 @@ export function LensText({ text }: { text: string }) {
   const line = useRef<HTMLSpanElement>(null)
   const glass = useRef<HTMLDivElement>(null)
   const view = useRef<HTMLCanvasElement>(null)
-  const frame = useRef<HTMLImageElement>(null)
+  const frame = useRef<HTMLSpanElement>(null)
   const shadow = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -126,15 +124,14 @@ export function LensText({ text }: { text: string }) {
     }
   }, [text])
 
-  const size = R / IMG.r // rendered image width in px
   return (
     <div ref={wrap} className="lens-text" style={{ ['--r' as string]: `${R}px` }}>
       <span ref={line} className="lens-line">{text}</span>
       <span ref={shadow} className="lens-shadow" aria-hidden="true" />
       <div ref={glass} className="lens-glass" aria-hidden="true">
         <div className="lens-clip"><canvas ref={view} className="lens-view" /></div>
-        <img ref={frame} className="lens-frame" src="/assets/3d/magnifier.webp" alt=""
-          style={{ width: size, left: R - IMG.cx * size, top: R - IMG.cy * size, transformOrigin: `${IMG.cx * size}px ${IMG.cy * size}px` }} />
+        {/* a line magnifier: a thin ring round the glass and its handle (no 3D rim) */}
+        <span ref={frame} className="lens-frame lens-ring" />
       </div>
     </div>
   )

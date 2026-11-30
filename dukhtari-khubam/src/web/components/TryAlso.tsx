@@ -24,7 +24,7 @@ export function TryAlso() {
       </div>
       <div className="try-also-row">
         {list.map((f) => (
-          <Link key={f.id} href={f.href} className="try-also-chip"><span aria-hidden="true">{f.emoji}</span>{t(f.label as 'pw.row_hey')}</Link>
+          <Link key={f.id} href={f.href} className="try-also-chip"><Icon name={f.icon} size={15} aria-hidden="true" />{t(f.label as 'pw.row_hey')}</Link>
         ))}
       </div>
     </section>

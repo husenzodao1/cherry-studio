@@ -509,7 +509,7 @@ export default function MahliyoPage() {
           <div className="study-row" role="group" aria-label={t('ai.study_subject')}>
             {SUBJECTS.map((x) => (
               <button key={x.id} type="button" className="study-chip" aria-pressed={studying.subject === x.id}
-                onClick={() => setStudy({ ...studying, subject: studying.subject === x.id ? undefined : x.id })}><span aria-hidden="true">{x.emoji}</span>{t(`study.sub_${x.id}` as 'study.sub_math')}</button>
+                onClick={() => setStudy({ ...studying, subject: studying.subject === x.id ? undefined : x.id })}><Icon name={x.icon} size={15} aria-hidden="true" />{t(`study.sub_${x.id}` as 'study.sub_math')}</button>
             ))}
           </div>
         </section>

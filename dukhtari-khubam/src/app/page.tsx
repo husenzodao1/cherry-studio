@@ -3,12 +3,10 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { ART } from '@/web/art'
 import { Avatar } from '@/web/components/Header'
 import { TryAlso } from '@/web/components/TryAlso'
 import { Icon } from '@/web/components/Icon'
 import { InstallButton } from '@/web/components/InstallButton'
-import { RainDrop } from '@/web/components/RainDrop'
 import { StreakBadge } from '@/web/components/StreakBadge'
 import { SchoolRow } from '@/web/components/SchoolTile'
 import { Empty, Skeleton } from '@/web/components/States'
@@ -31,17 +29,6 @@ function SearchGlyph() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" aria-hidden="true" focusable="false">
       <circle className="g-lens" cx="11" cy="11" r="7" pathLength={1} />
       <path className="g-handle" d="M16.2 16.2 20 20" pathLength={1} />
-    </svg>
-  )
-}
-
-/** The menu's three dots, each its own shape so they can pop in one after another. */
-function MoreGlyph() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-      <circle className="g-dot" cx="5.5" cy="12" r="1.7" />
-      <circle className="g-dot" cx="12" cy="12" r="1.7" />
-      <circle className="g-dot" cx="18.5" cy="12" r="1.7" />
     </svg>
   )
 }
@@ -96,7 +83,6 @@ export default function Home() {
     }
   }, [])
 
-  const flower = useRef<HTMLImageElement>(null)
   const name = learner?.name
   const review = useMemo(() => (bundle ? reviewStats(bundle, progress) : { total: 0, today: 0 }), [bundle, progress])
   const lastLesson = progress.last ? bundle?.lessons[progress.last.lesson] : undefined
@@ -104,15 +90,12 @@ export default function Home() {
 
   return (
     <div ref={home} className="home">
-      {/* boys' mode: a diamond instead of the flower, and no raindrop on it */}
-      {mode === 'boy' ? null : <RainDrop flower={flower} />}
       <header className="home-top">
         <Link href="/profile" className="home-avatar" aria-label={t('nav.profile')}><Avatar name={name} /></Link>
         <StreakBadge />
         <span style={{ flex: 1 }} />
         <InstallButton />
         <Link href="/search" className="icon-btn search-btn" aria-label={t('action.search')}><SearchGlyph /></Link>
-        <Link href="/settings" className="icon-btn more-btn" aria-label={t('settings.title')}><MoreGlyph /></Link>
       </header>
 
       <section className="hello">
@@ -120,15 +103,13 @@ export default function Home() {
           <p className="greet">{hour === null ? ' ' : `${t(greetingKey(hour))}${name ? `, ${name}` : ''}!`}</p>
           <h1 className="h-hero motto"><WaveText text={t('home.motto')} />{'\u00a0'}<span className="bf-anchor" aria-hidden="true" /></h1>
         </div>
-        {mode === 'boy'
-          // boys' mode: a real diamond, turning slowly where the flower stands for girls
-          ? <span className="hello-diamond bloom-in" aria-hidden="true"><i /></span>
-          : <img ref={flower} className="hello-flower bloom-in" src={ART.flower.src} alt="" aria-hidden="true" decoding="async" />}
+        {/* the mode's sign as a line drawing: a lotus for girls, a gem for boys */}
+        <span className="hello-sign bloom-in" aria-hidden="true"><Icon name={mode === 'boy' ? 'gem' : 'lotus'} size={56} strokeWidth={1.4} /></span>
       </section>
 
       {cont ? (
         <Link href={`/lesson?id=${cont.id}`} className="glass pill-card">
-          <img src={ART.book.src} alt="" aria-hidden="true" />
+          <span className="pill-ico" aria-hidden="true"><Icon name="book-open-text" size={26} /></span>
           <span style={{ flex: 1, minWidth: 0 }}>
             <b>{t('home.continue_course')}</b>
             <span className="sub">{emojify(cont.context.course.title)} · {emojify(cont.title)}</span>
@@ -137,7 +118,7 @@ export default function Home() {
         </Link>
       ) : (
         <Link href="/schools" className="glass pill-card">
-          <img src={ART.book.src} alt="" aria-hidden="true" />
+          <span className="pill-ico" aria-hidden="true"><Icon name="graduation-cap" size={26} /></span>
           <span style={{ flex: 1, minWidth: 0 }}>
             <b>{t('home.start_learning')}</b>
             <span className="sub">{t('home.choose_school')}</span>

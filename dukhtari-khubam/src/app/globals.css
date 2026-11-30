@@ -1341,20 +1341,6 @@ html.lite .ai-composer { background: color-mix(in srgb, var(--bg) 94%, transpare
 .box b { color: var(--ink); font-size: 1.05em; }
 .cert-card b { color: var(--ink); }
 
-/* ---------------------------------------------------------------- butterfly (Butterfly.tsx) */
-.bf-anchor { display: inline-block; width: 40px; height: 0.8em; vertical-align: -0.05em; }
-/* above the tab bar, so the bar's glass does not redraw under every wing beat */
-.bf-layer { position: fixed; inset: 0; z-index: 44; pointer-events: none; overflow: hidden; }
-.bf { position: absolute; left: 0; top: 0; width: 64px; height: 44px; transform-origin: 32px 14.6px; perspective: 220px; will-change: transform; }
-.bf-wing { position: absolute; top: 0; width: 32px; height: auto; backface-visibility: visible; will-change: transform;
-  filter: drop-shadow(0 0 0.5px rgba(40, 12, 90, 0.4)); }
-.bf-wing-l { left: 0; transform-origin: 100% 42%; }
-.bf-wing-r { left: 32px; transform-origin: 0 42%; }
-.bf-body { position: absolute; left: 23.6px; top: 2px; width: 16.8px; height: auto; z-index: 2; }
-.bf-shadow { position: absolute; left: 0; top: 0; width: 44px; height: 14px; border-radius: 50%; transform-origin: 22px 7px; will-change: transform, opacity;
-  background: radial-gradient(closest-side, rgba(60, 30, 120, 0.6), rgba(60, 30, 120, 0)); filter: blur(2.5px); }
-:root[data-theme='dark'] .bf-wing { filter: brightness(1.15) drop-shadow(0 0 6px rgba(170, 130, 255, 0.35)); }
-
 /* ---------------------------------------------------------------- support chat */
 .chat { display: flex; flex-direction: column; gap: 10px; padding: 14px 2px 210px; }
 .bubble { align-self: flex-end; max-width: 82%; padding: 10px 14px 8px; border-radius: 20px 20px 6px 20px; display: flex; flex-direction: column; gap: 4px;
@@ -2078,7 +2064,7 @@ html.intro .streak-badge { animation: intro-pop 0.6s 1.65s cubic-bezier(0.3, 0.7
 html.fits, html.fits body { overflow: hidden; overscroll-behavior: none; }
 
 /* a first visit on its way to /start: nothing of the home screen is drawn meanwhile */
-html.gated .app > *, html.gated .dock-wrap, html.gated .bf-layer, html.gated .update-note { visibility: hidden !important; }
+html.gated .app > *, html.gated .dock-wrap, html.gated .update-note { visibility: hidden !important; }
 
 /* ---------------------------------------------------------------- opening screen (layout.tsx, Splash.tsx) */
 .splash { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
@@ -2919,14 +2905,13 @@ html.is-scrolling .wave-ch, html.is-scrolling .ai-wave-ch { animation-play-state
 :root[data-mode='boy'][data-theme='dark'] .brand { font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #67e8f9, #93c5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :root[data-mode='boy'] .avatar { background: var(--pill); }
 
-/* the logo's mosaic: tiles of the hub mark drifting slowly on a diagonal; a lighter, stiller one where she reads */
-.bd-mosaic { position: absolute; inset: -120px; opacity: 0.55;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232563eb' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='14' y='14' width='32' height='32' rx='9' stroke-opacity='.35'/%3E%3Ccircle cx='30' cy='30' r='4' fill='%232563eb' fill-opacity='.35' stroke='none'/%3E%3Cpath d='M30 21v4M30 35v4M21 30h4M35 30h4' stroke-opacity='.45'/%3E%3Crect x='74' y='74' width='32' height='32' rx='9' stroke='%2322c3ee' stroke-opacity='.35'/%3E%3Cpath d='M82 98V82l8 9 8-9v16' stroke='%2322c3ee' stroke-opacity='.4'/%3E%3Crect x='76' y='18' width='22' height='22' rx='6' stroke-opacity='.18'/%3E%3Crect x='20' y='80' width='20' height='20' rx='6' stroke='%234338ca' stroke-opacity='.2'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px; animation: bd-mosaic 60s linear infinite;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, transparent 30%, #000 85%); mask-image: radial-gradient(120% 90% at 50% 40%, transparent 30%, #000 85%); }
-.bd-mosaic.is-calm { opacity: 0.25; animation-duration: 120s; }
-:root[data-theme='dark'] .bd-mosaic { opacity: 0.4; filter: brightness(1.6); }
-@keyframes bd-mosaic { to { transform: translate(120px, 120px); } }
+/* the backdrop's wallpaper, in both modes: a messenger-like faint pattern of a learner's things (books, pencils,
+   atoms, rockets, a ruler, a globe…) over the whole screen, drifting very slowly on a diagonal */
+.bd-mosaic { position: absolute; inset: -360px; opacity: 0.13; background-image: url('/assets/boy-doodles.svg'); background-size: 360px 360px;
+  animation: bd-doodles 140s linear infinite; will-change: transform; pointer-events: none; }
+.bd-mosaic.is-calm { opacity: 0.07; animation-duration: 260s; }
+:root[data-theme='dark'] .bd-mosaic { opacity: 0.16; filter: brightness(2.2) saturate(0.8); }
+@keyframes bd-doodles { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(360px, 360px, 0); } }
 html.scrolling .bd-mosaic, html.is-scrolling .bd-mosaic { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .bd-mosaic { animation: none; } }
 
@@ -2950,8 +2935,6 @@ html.scrolling .bd-mosaic, html.is-scrolling .bd-mosaic { animation-play-state: 
 @keyframes gender-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
 
 /* the settings' girls' or boys' mode */
-.mode-box { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
-.mode-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .hello-flower.is-crystal { width: min(30vw, 130px); }
 .ai-switched.is-mode span { color: #c0479b; font-weight: 600; }
 :root[data-theme='dark'] .ai-switched.is-mode span { color: #f5a3d4; }
@@ -3105,27 +3088,8 @@ button.ai-file-doc { border: 0; font: inherit; cursor: pointer; }
 .attach-send-bar .attach-send { box-shadow: 0 12px 26px -12px rgba(30, 20, 80, 0.55); }
 .attach.has-picked .attach-photos { padding-bottom: 78px; }
 
-/* boys' mode: a diamond turning slowly on the home screen (36 rendered frames of a 1/8 turn: the stone and
-   its studio repeat every 45°, so the loop has no seam), floating a little, with a soft blue glow under it */
-.hello-diamond { position: absolute; z-index: 1; right: 2px; top: -2px; width: min(42vw, 170px); aspect-ratio: 260 / 178; pointer-events: none;
-  animation: diamond-float 5.5s ease-in-out infinite; }
-.hello-diamond::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: -14%; height: 18%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(37, 99, 235, 0.28), transparent); filter: blur(4px); animation: diamond-shadow 5.5s ease-in-out infinite; }
-.hello-diamond i { position: absolute; inset: 0; background: url('/assets/3d/boy-diamond-spin.webp') 0 0 / 3600% 100% no-repeat;
-  animation: diamond-spin 4.8s steps(36) infinite; filter: drop-shadow(0 10px 16px rgba(30, 70, 180, 0.28)); }
-@keyframes diamond-spin { to { background-position: 102.857% 0; } }
-@keyframes diamond-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes diamond-shadow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.9); } }
-@media (prefers-reduced-motion: reduce) { .hello-diamond, .hello-diamond i, .hello-diamond::after { animation: none; } }
 
-/* boys' mode: a messenger-like wallpaper — a dense, faint pattern of a learner's things (books, pencils,
-   atoms, rockets, a ruler, a globe…) over the whole screen, drifting very slowly on a diagonal */
-.bd-mosaic { inset: -360px; opacity: 0.13; background-image: url('/assets/boy-doodles.svg'); background-size: 360px 360px;
-  animation: bd-doodles 140s linear infinite; -webkit-mask-image: none; mask-image: none; will-change: transform; }
-.bd-mosaic.is-calm { opacity: 0.07; animation-duration: 260s; }
-:root[data-theme='dark'] .bd-mosaic { opacity: 0.16; filter: brightness(2.2) saturate(0.8); }
-@keyframes bd-doodles { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(360px, 360px, 0); } }
-@media (prefers-reduced-motion: reduce) { .bd-mosaic { animation: none; } }
+
 
 /* the first question's two cards: lower cards, the boy's and the girl's heads rising a little over their top
    edge (the card does not clip them), the label on the colour below */
@@ -3341,35 +3305,7 @@ button.ai-file-doc { border: 0; font: inherit; cursor: pointer; }
 .pw-td { font-size: 0.74rem; white-space: nowrap; }
 .pw-td .pw-word { white-space: normal; }
 
-/* ---------------------------------------------------------------- the plans' 3D crowns (CrownSpin) */
-.crown-spin { position: relative; display: inline-block; width: var(--s); height: calc(var(--s) * 206 / 260); flex: none; animation: crown-float 4.2s ease-in-out infinite; }
-.crown-frames { position: absolute; inset: 0; background-repeat: no-repeat; filter: drop-shadow(0 calc(var(--s) * 0.08) calc(var(--s) * 0.1) rgba(120, 70, 0, 0.35)); }
-.crown-spin.is-premium .crown-frames { background-image: url('/assets/3d/crown-premium-spin.webp'); background-size: 3600% 100%; animation: crown-turn-36 6s steps(36) infinite; }
-.crown-spin.is-standard .crown-frames { background-image: url('/assets/3d/crown-standard-spin.webp'); background-size: 2400% 100%; animation: crown-turn-24 4s steps(24) infinite;
-  filter: drop-shadow(0 calc(var(--s) * 0.08) calc(var(--s) * 0.1) rgba(30, 60, 160, 0.35)); }
-@keyframes crown-turn-36 { to { background-position: 102.857% 0; } }
-@keyframes crown-turn-24 { to { background-position: 104.348% 0; } }
-@keyframes crown-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(calc(var(--s) * -0.05)) rotate(2deg); } }
-.crown-glow { position: absolute; left: 8%; right: 8%; top: 18%; bottom: -6%; border-radius: 50%; filter: blur(calc(var(--s) * 0.12)); opacity: 0.75; animation: crown-pulse 3s ease-in-out infinite; }
-.crown-spin.is-premium .crown-glow { background: radial-gradient(closest-side, rgba(255, 196, 72, 0.9), rgba(236, 72, 153, 0.35) 60%, transparent); }
-.crown-spin.is-standard .crown-glow { background: radial-gradient(closest-side, rgba(120, 180, 255, 0.85), rgba(99, 102, 241, 0.3) 60%, transparent); }
-@keyframes crown-pulse { 0%, 100% { transform: scale(0.92); opacity: 0.55; } 50% { transform: scale(1.06); opacity: 0.85; } }
-.crown-spark { position: absolute; width: calc(var(--s) * 0.12); aspect-ratio: 1; opacity: 0; pointer-events: none;
-  background: conic-gradient(from 45deg, transparent 0 10%, #fff 12%, transparent 14% 35%, #fff 37%, transparent 39% 60%, #fff 62%, transparent 64% 85%, #fff 87%, transparent 89%);
-  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%); mask: radial-gradient(closest-side, #000 20%, transparent 100%); animation: crown-spark 2.6s ease-in-out infinite; }
-.crown-spin.is-premium .crown-spark { filter: drop-shadow(0 0 4px #ffd36b); }
-.crown-spin.is-standard .crown-spark { filter: drop-shadow(0 0 4px #8ec5ff); }
-.crown-spark.s1 { left: 4%; top: 10%; } .crown-spark.s2 { right: 2%; top: 4%; animation-delay: 0.7s; }
-.crown-spark.s3 { right: 12%; bottom: 8%; animation-delay: 1.4s; } .crown-spark.s4 { left: 18%; bottom: 2%; animation-delay: 2s; }
-@keyframes crown-spark { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 40% { opacity: 1; transform: scale(1) rotate(45deg); } 70% { opacity: 0; transform: scale(0.5) rotate(90deg); } }
-.crown-spin.is-still, .crown-spin.is-still .crown-frames, .crown-spin.is-still .crown-glow { animation: none; }
-@media (prefers-reduced-motion: reduce) { .crown-spin, .crown-frames, .crown-glow, .crown-spark { animation: none !important; } }
-.pw-hero .crown-spin { margin-bottom: -6px; }
-.pw-plan .crown-spin { margin: 2px 0 2px -6px; }
-.pw-th .crown-spin { margin-bottom: 2px; }
 .pw-th-free { display: block; height: calc(38px * 206 / 260); }
-.pw-mine .crown-spin { margin: -10px 0; }
-.plan-row .crown-spin { position: relative; z-index: 1; margin: -10px -2px -10px -6px; }
 
 /* the student's Workspace: her own study materials, by subject; Mahliyo answers from them */
 .ws-hero { display: flex; align-items: center; gap: 14px; }
@@ -3881,3 +3817,41 @@ button.ai-file-doc { border: 0; font: inherit; cursor: pointer; }
 .menu-row.cards-deck b { font-weight: 600; }
 .grants-flag { font-size: 1.15rem; width: 22px; text-align: center; flex: none; }
 .menu-row.grants-program { font-size: 0.92em; }
+
+/* ================================================================ line-icon pass (no 3D objects)
+   Every picture that used to be a rendered 3D object is a line icon in the theme's colour, in a soft
+   circle of the same colour — the look of the profile list's icons. */
+.hello::before { display: none; }
+.hello-sign { position: absolute; z-index: 1; right: 6px; top: 4px; width: 104px; height: 104px; display: grid; place-items: center; border-radius: 50%;
+  color: var(--primary); background: color-mix(in srgb, var(--primary) 9%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent); }
+.pill-ico { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.line-ico { flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.crown-line { flex: none; display: inline-grid; place-items: center; border-radius: 50%; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent); }
+.crown-line.is-premium { color: #b7791f; background: rgba(245, 197, 66, 0.14); border-color: rgba(183, 121, 31, 0.22); }
+:root[data-theme='dark'] .crown-line.is-premium { color: #f6c453; }
+.avatar-badge { position: absolute; right: -2px; top: -2px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #d4a017; border: 2px solid var(--surface); z-index: 2; }
+/* the profile's numbers: a line icon in a soft circle, no glossy orb */
+.stat-orb { background: color-mix(in srgb, var(--primary) 10%, transparent) !important; box-shadow: none !important; color: var(--primary); }
+.stat-orb::before { display: none; }
+.stat-orb svg { filter: none; }
+.scene-ico { width: 92px; height: 92px; margin-inline: auto; }
+.stage-done-art.line-ico { width: 96px; height: 96px; }
+.tile-ico { display: grid; place-items: center; width: 60px; max-width: 60px; aspect-ratio: 1; border-radius: 50%; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); filter: none; }
+.tile-wide .tile-ico { width: 72px; max-width: 72px; }
+.tile-long .tile-ico { width: 56px; max-width: 56px; }
+.wl-sign { width: 112px; height: 112px; margin-inline: auto; }
+.school-hero-ico { display: grid; place-items: center; width: 100%; height: 100%; color: var(--primary); }
+.map-ico { width: 34px; height: 34px; }
+.start-sign { width: 100px; height: 100px; margin-inline: auto; }
+/* the "nothing found" magnifier: a line ring with a handle in the theme's colour */
+.lens-ring { left: 0; top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 2.5px solid var(--primary); filter: none; transform-origin: 50% 50%; }
+.lens-ring::after { content: ''; position: absolute; left: 82%; top: 82%; width: 16px; height: 3px; border-radius: 2px; background: var(--primary); transform: rotate(45deg); transform-origin: 0 50%; }
+.sp-line { width: 120px; height: 120px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 6px; filter: none; color: var(--primary, #7a4fd8);
+  background: color-mix(in srgb, var(--primary, #7a4fd8) 10%, transparent); }
+/* every icon that sat on a bright gradient squircle (attach sheet, settings rows, Workspace, plans): a line
+   icon in the theme's colour on a soft circle, like the profile list */
+.attach-ico, .ws-hero-ico, .ws-row-ico, .slides-setup header .attach-ico, .open-choice-opt .attach-ico {
+  border-radius: 50% !important; color: var(--primary) !important; background: color-mix(in srgb, var(--primary) 10%, transparent) !important; box-shadow: none !important; }
+.attach-ico::after { display: none; }
+.attach-ico svg, .ws-hero-ico svg, .ws-row-ico svg { filter: none; }
+.swatch-current { background: var(--pill) !important; }

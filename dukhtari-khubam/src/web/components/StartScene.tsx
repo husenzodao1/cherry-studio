@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { Icon } from './Icon'
+import { Icon, type IconName } from './Icon'
 import { LOCALE_LABELS, LOCALES } from '../i18n'
 import { alphaVideo, CLIPS, playWithSound } from '../mahliyo'
 import { usePrefs } from '../prefs'
@@ -12,15 +12,15 @@ import { usePrefs } from '../prefs'
  * The eight small 3D objects of what she teaches and where each settles around her head and shoulders,
  * as the owner drew it: offsets from the middle of her face, in widths of her hijab.
  */
-const OBJECTS: [string, number, number][] = [
-  ['obj-moon', -1.24, -0.73],
-  ['school-religion', -0.62, -0.9],
-  ['school-family', 0.64, -0.99],
-  ['school-modern', 1.06, -0.42],
-  ['school-culture', -0.96, 0.36],
-  ['school-growth', 0.81, 0.33],
-  ['school-health', -1.23, 1.07],
-  ['school-ethics', 1.21, 0.87]
+const OBJECTS: [IconName, number, number][] = [
+  ['moon', -1.24, -0.73],
+  ['mosque', -0.62, -0.9],
+  ['house-heart', 0.64, -0.99],
+  ['rocket', 1.06, -0.42],
+  ['mountain-snow', -0.96, 0.36],
+  ['sprout', 0.81, 0.33],
+  ['heart-pulse', -1.23, 1.07],
+  ['hand-heart', 1.21, 0.87]
 ]
 
 /**
@@ -108,7 +108,7 @@ export function StartScene() {
       <div ref={safe} className="ss-safe" />
       {/* behind her: they come out from behind her head */}
       <div className="ss-flight">
-        {OBJECTS.map(([name], i) => <span key={name} className="ss-obj" style={{ ['--i' as string]: i }}><img src={`/assets/3d/${name}.webp`} alt="" decoding="async" /></span>)}
+        {OBJECTS.map(([name], i) => <span key={name} className="ss-obj line-ico" style={{ ['--i' as string]: i }}><Icon name={name} size={22} /></span>)}
       </div>
       <div ref={girl} className="ss-mahliyo">
         {moving

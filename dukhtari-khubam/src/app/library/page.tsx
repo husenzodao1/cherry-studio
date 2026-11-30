@@ -61,7 +61,7 @@ export default function LibraryPage() {
           <Empty icon="book" title={q ? t('lib.none_found') : t('lib.empty')} />
         ) : shown.map((s) => (
           <section key={s.id} className="lib-shelf">
-            <h2 className="lib-shelf-title"><span aria-hidden="true">{s.emoji ?? '📚'}</span>{s.title}<span className="muted">{s.books.length}</span></h2>
+            <h2 className="lib-shelf-title">{s.emoji ? <span aria-hidden="true">{s.emoji}</span> : <Icon name="library" size={18} aria-hidden="true" />}{s.title}<span className="muted">{s.books.length}</span></h2>
             <div className="lib-row">
               {s.books.map((b, i) => (
                 <button key={b.id} type="button" className="lib-book" style={{ ['--i' as string]: i }} onClick={() => setOpen(b)} aria-label={b.title}>

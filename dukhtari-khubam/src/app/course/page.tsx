@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { Suspense, useEffect } from 'react'
 
 import { FINAL_PASS, PER_LESSON, stageState } from '@/lib/stage'
-import { ART } from '@/web/art'
 import { Header } from '@/web/components/Header'
 import { Icon } from '@/web/components/Icon'
 import { say } from '@/web/components/Mascot'
@@ -63,7 +62,7 @@ function Course() {
     <>
       <Header back={c.school ? `/school?key=${encodeURIComponent(c.school.slug)}` : '/schools'} title={c.school?.title} />
       <div className="hero-art" style={{ height: 170 }} aria-hidden="true">
-        <img className="scene bloom-in" src={ART.book.src} alt="" decoding="async" />
+        <span className="line-ico scene-ico bloom-in" aria-hidden="true"><Icon name="book-open-text" size={44} strokeWidth={1.4} /></span>
       </div>
       <div className="stack" style={{ gap: 8, textAlign: 'center', alignItems: 'center' }}>
         <h1 className="h-page">{emojify(c.title)}</h1>
@@ -85,7 +84,7 @@ function Course() {
       {/* every lesson read: the stage's final test (two questions from every lesson test) */}
       {stage.read && stage.hasFinal ? (
         <div className={`glass card-pad stack final-card${stage.finalPassed ? ' is-passed' : ''}`} style={{ marginTop: 14, alignItems: 'center', textAlign: 'center', gap: 10 }}>
-          <img src="/assets/3d/glass-lotus.webp" alt="" aria-hidden="true" className="bloom-in" style={{ width: 96 }} />
+          <span className="line-ico scene-ico bloom-in" aria-hidden="true"><Icon name="award" size={44} strokeWidth={1.4} /></span>
           <b>{t('final.title')}</b>
           <span className="muted" style={{ fontSize: '0.88em' }}>{t('final.hint').replace('{n}', String(PER_LESSON)).replace('{p}', String(FINAL_PASS))}</span>
           {learnerProgress.quizzes[`final:${c.id}`] ? <span className="chip">{Math.round(learnerProgress.quizzes[`final:${c.id}`].best)}%</span> : null}

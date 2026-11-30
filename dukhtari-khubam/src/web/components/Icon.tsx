@@ -97,13 +97,19 @@ const PATHS = {
   crown: 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14'
 } as const
 
-export type IconName = keyof typeof PATHS
+import { LINE } from './iconLines'
+
+export type IconName = keyof typeof PATHS | LineName
+/** the topical line icons (iconLines.ts), by name */
+export type LineName = keyof typeof LINE
 
 export function Icon({ name, size = 20, ...rest }: { name: IconName; size?: number } & SVGProps<SVGSVGElement>) {
+  const line = (LINE as Record<string, string>)[name]
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name === 'more' ? 3.4 : 1.7}
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...rest}>
-      <path d={PATHS[name]} />
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...rest}
+      {...(line ? { dangerouslySetInnerHTML: { __html: line } } : {})}>
+      {line ? undefined : <path d={(PATHS as Record<string, string>)[name]} />}
     </svg>
   )
 }

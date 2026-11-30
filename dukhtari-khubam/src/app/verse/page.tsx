@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 import { Header } from '@/web/components/Header'
-import { VERSE_ART } from '@/web/components/PoemTile'
+import { Icon } from '@/web/components/Icon'
 import { Empty } from '@/web/components/States'
 import { GIRLS_WORDS } from '@/web/components/WordsOfDay'
 import { useContent } from '@/web/offline/content'
@@ -50,7 +50,7 @@ export default function Verse() {
     <>
       <Header back="/schools" title={t('poem.title')} />
       <div className="verse-head">
-        <img src={VERSE_ART} alt="" aria-hidden="true" className="bloom-in" />
+        <span className="line-ico scene-ico bloom-in" aria-hidden="true"><Icon name="feather" size={40} strokeWidth={1.4} /></span>
         <p className="muted">{t('verse.hint')}</p>
       </div>
       {works.length ? (

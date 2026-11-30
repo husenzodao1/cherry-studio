@@ -3,6 +3,7 @@ import { Caveat, Cormorant, Great_Vibes, Geologica, Lora, Monsieur_La_Doulaise, 
 import type { ReactNode } from 'react'
 
 import { Backdrop } from '@/web/components/Backdrop'
+import { Icon } from '@/web/components/Icon'
 import { Providers } from '@/web/components/Providers'
 
 import './globals.css'
@@ -22,9 +23,6 @@ const script = Great_Vibes({ subsets: ['cyrillic', 'latin'], weight: '400', vari
 const verse = Cormorant({ subsets: ['cyrillic', 'cyrillic-ext', 'latin'], style: ['italic'], weight: ['500', '600'], variable: '--font-verse', display: 'swap', preload: false })
 // Persian and Dari script is only needed when those languages are chosen: do not preload it for everyone.
 const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], variable: '--font-naskh', display: 'swap', preload: false })
-
-const FIRST_ART = ['glass-flower', 'glass-flower-open', 'glass-lotus', 'glass-bubble', 'glass-leaves', 'glass-tulip', 'book-open', 'words-band']
-  .map((n) => `/assets/3d/${n}.webp`)
 
 
 export const metadata: Metadata = {
@@ -61,9 +59,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ru" data-theme="light" data-palette="peach" className={`${geologica.variable} ${lora.variable} ${pacifico.variable} ${caveat.variable} ${naskh.variable} ${studio.variable} ${verse.variable} ${script.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        {/* the home screen's art is on the phone: ask for it at once, so nothing appears late */}
-        <link rel="preload" as="image" href="/assets/3d/splash-moon.webp" />
-        {FIRST_ART.map((src) => <link key={src} rel="preload" as="image" href={src} />)}
       </head>
       <body>
         {/* from the first paint until the screen is ready: 3D glass pieces circling the name, a filling
@@ -71,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* from the first paint until the screen is ready: a glass moon over the name and a filling bar
             (CSS only, so it shows before any script); Splash.tsx takes it away */}
         <div id="splash" className="splash" aria-hidden="true">
-          <img className="sp-moon" src="/assets/3d/splash-moon.webp" alt="" />
+          <span className="sp-moon sp-line"><Icon name="moon" size={64} strokeWidth={1.3} /></span>
           <span className="sp-name">LifeHub</span>
           <span className="sp-bar"><i /></span>
         </div>

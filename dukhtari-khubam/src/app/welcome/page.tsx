@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { hoursOk, isMeaningful, MAX_HOURS } from '@/lib/sanity'
-import { ART, SCHOOL_ART } from '@/web/art'
-import { Icon } from '@/web/components/Icon'
+import { schoolIcon } from '@/web/art'
+import { Icon, type IconName } from '@/web/components/Icon'
 import { MahliyoIntro } from '@/web/components/MahliyoIntro'
 import { Orbit } from '@/web/components/Orbit'
 import { playIntro } from '@/web/intro'
@@ -123,9 +123,10 @@ export default function Welcome() {
     }
   }, [step, router])
 
-  const orbit = useMemo(() => [
-    '/assets/3d/welcome-clock.webp', '/assets/3d/welcome-girl.webp', '/assets/3d/welcome-track.webp', ART.flower.src, ART.book.src,
-    ...(schools.length ? schools : schoolList.map((s) => s.slug)).map((slug) => SCHOOL_ART[slug]?.src).filter(Boolean).slice(0, 5) as string[]
+  // her plan being made: line icons of time, her way and her chosen schools circle the ring
+  const orbit = useMemo((): IconName[] => [
+    'history', 'route', 'book-open-text',
+    ...(schools.length ? schools : schoolList.map((s) => s.slug)).map((slug) => schoolIcon(slug, schoolList.find((s) => s.slug === slug)?.title)).slice(0, 5)
   ], [schools, schoolList])
 
   if (!learner) return null
@@ -157,7 +158,8 @@ export default function Welcome() {
   // a boy goes straight to the questions (her greeting clip is a girl's)
   if (!met && mode !== 'boy') return <MahliyoIntro onDone={() => setMet(true)} />
 
-  const art = ['/assets/3d/welcome-clock.webp', mode === 'boy' ? '/assets/boy/think.webp' : '/assets/3d/welcome-girl.webp', '/assets/3d/welcome-track.webp'][step]
+  // each question's sign: a line icon of time, of her schools, of where she heard of the app
+  const art = (['history', 'library', 'share-2'] as IconName[])[step]
   const question = t(step === 0 ? 'welcome.time.q' : step === 1 ? 'welcome.schools.q' : 'welcome.source.q')
   return (
     <div className="wl">
@@ -168,7 +170,7 @@ export default function Welcome() {
         <button type="button" className="link-btn" onClick={() => finish(true)}>{t('welcome.skip')}</button>
       </div>
       <div className="wl-step" key={step}>
-        <div className="wl-art"><span className="wl-glow" aria-hidden="true" /><img src={art} alt="" aria-hidden="true" /></div>
+        <div className="wl-art"><span className="line-ico wl-sign" aria-hidden="true"><Icon name={art} size={52} strokeWidth={1.4} /></span></div>
         <span className="eyebrow">{t('welcome.step').replace('{n}', String(step + 1)).replace('{total}', '3')}</span>
         <h1 className="wl-q">{question}</h1>
         {step === 0 ? (
@@ -179,11 +181,10 @@ export default function Welcome() {
             <div className="wl-schools" role="group" aria-label={question}>
               {schoolList.map((s, i) => {
                 const on = schools.includes(s.slug)
-                const icon = s.icon?.url ?? SCHOOL_ART[s.slug]?.src
                 return (
                   <button key={s.id} type="button" aria-pressed={on} className="wl-school" style={{ ['--i' as string]: i }}
                     onClick={() => setSchools(on ? schools.filter((x) => x !== s.slug) : [...schools, s.slug])}>
-                    {icon ? <img src={icon} alt="" aria-hidden="true" /> : null}
+                    <span className="line-ico wl-ico" aria-hidden="true"><Icon name={schoolIcon(s.slug, s.title)} size={22} /></span>
                     <span>{emojify(s.title)}</span>
                     <span className="wl-check" aria-hidden="true"><Icon name="check" size={14} strokeWidth={2.4} /></span>
                   </button>

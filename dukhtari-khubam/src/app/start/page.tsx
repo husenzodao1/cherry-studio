@@ -6,7 +6,6 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 
 import { birthdayMask, parseBirthday } from '@/lib/progress'
 import { isMeaningful, MAX_AGE, MIN_AGE } from '@/lib/sanity'
-import { ART } from '@/web/art'
 import { Dots, GoIcon } from '@/web/components/Busy'
 import { OtpField, type OtpState } from '@/web/components/OtpField'
 import { buzz } from '@/web/components/PinPad'
@@ -16,7 +15,7 @@ import { isEmail, normalizeEmail, sendEmailCode, verifyEmailCode } from '@/web/o
 import { endGoogle, googlePhotoFile, lastGoogleStep, linkGoogle, signInWithGoogle, warmGoogle, type GoogleAccount } from '@/web/offline/google'
 import { savePhoto } from '@/web/offline/photo'
 import { useLearner, type AccountLink } from '@/web/offline/learner'
-import { Icon } from '@/web/components/Icon'
+import { Icon, type IconName } from '@/web/components/Icon'
 import { usePrefs, type Mode } from '@/web/prefs'
 
 /**
@@ -307,7 +306,8 @@ export default function StartPage() {
 
   const note = <p role="status" className="muted start-note">{message ?? ' '}</p>
   // each step has its own small picture, never the same one everywhere
-  const art = (a: { src: string }) => <img className="start-art bloom-in" style={{ width: 'min(42vw, 170px)' }} src={a.src} alt="" aria-hidden="true" />
+  // each step's sign: a line icon in a soft circle (no 3D pictures)
+  const art = (name: IconName) => <span className="line-ico start-sign bloom-in" aria-hidden="true"><Icon name={name} size={46} strokeWidth={1.4} /></span>
   const emailField = (
     <Field label={t('email.label')}>
       <input className="input" type="email" inputMode="email" value={email} maxLength={120} autoComplete="email" autoCapitalize="none" spellCheck={false}
@@ -321,7 +321,7 @@ export default function StartPage() {
   if (step.at === 'code') {
     return (
       <div className="start">
-        {art(ART.lotus)}
+        {art('lock-keyhole')}
         <CodeStep key={step.email} email={step.email} onBack={() => { setStep({ at: 'start' }); setMessage(null) }}
           onResend={() => askCode(step.email, step.purpose)} onVerified={onVerified(step.email, step.purpose)} />
       </div>
@@ -332,7 +332,7 @@ export default function StartPage() {
     const g = step.google
     return (
       <div className="start">
-        {g ? null : art(ART.tulip)}
+        {g ? null : art('user-plus')}
         <form className="glass google-card stack" onSubmit={onAbout}>
           {g ? (
             <div className="google-who">
@@ -366,7 +366,7 @@ export default function StartPage() {
   if (needsBirthday && learner) {
     return (
       <div className="start">
-        {art(ART.tulip)}
+        {art('calendar-check')}
         <h1 className="h-page">{learner.name}</h1>
         <form className="stack" style={{ width: '100%', maxWidth: 420 }} onSubmit={(e) => { e.preventDefault(); if (born) setBirthday(born) }}>
           <BirthdayField value={birthday} onChange={setBirthdayText} />
@@ -379,7 +379,7 @@ export default function StartPage() {
   if (needsAccount && learner) {
     return (
       <div className="start">
-        {art(ART.book)}
+        {art('fingerprint')}
         <div>
           <h1 className="h-page">{t('email.confirm_title')}</h1>
           <p className="muted" style={{ margin: '4px 0 0' }}>{t('email.confirm_hint')}</p>

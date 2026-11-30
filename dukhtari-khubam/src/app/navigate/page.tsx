@@ -9,7 +9,7 @@ import { api, ApiFailure } from '@/web/api'
 import { useAuth } from '@/web/auth'
 import { CrownSpin } from '@/web/components/CrownSpin'
 import { Header } from '@/web/components/Header'
-import { Icon } from '@/web/components/Icon'
+import { Icon, type IconName } from '@/web/components/Icon'
 import { follow, hereOnce, openLocationSettings, readyToFollow, type Ready } from '@/web/offline/follow'
 import { hey, native } from '@/web/offline/hey'
 import { usePlan } from '@/web/plans'
@@ -30,9 +30,9 @@ type Mode = 'foot' | 'car'
 const SAY_AT = [400, 150, 40]
 const ARRIVED_M = 25
 /** quick searches under the box, as a map app has them */
-const CATS = [
-  { key: 'nav.cat_uni', emoji: '🎓' }, { key: 'nav.cat_pharmacy', emoji: '💊' }, { key: 'nav.cat_food', emoji: '🍽️' },
-  { key: 'nav.cat_atm', emoji: '🏧' }, { key: 'nav.cat_fuel', emoji: '⛽' }, { key: 'nav.cat_hospital', emoji: '🏥' }
+const CATS: { key: string; icon: IconName }[] = [
+  { key: 'nav.cat_uni', icon: 'graduation-cap' }, { key: 'nav.cat_pharmacy', icon: 'pill' }, { key: 'nav.cat_food', icon: 'utensils' },
+  { key: 'nav.cat_atm', icon: 'banknote' }, { key: 'nav.cat_fuel', icon: 'fuel' }, { key: 'nav.cat_hospital', icon: 'hospital' }
 ]
 
 export default function NavigatePage() {
@@ -272,7 +272,7 @@ export default function NavigatePage() {
             <div className="nav-cats" role="group" aria-label={t('nav.where')}>
               {CATS.map((c) => (
                 <button key={c.key} type="button" className="nav-cat glass" onClick={() => setQ(t(c.key as 'nav.cat_uni'))}>
-                  <span aria-hidden="true">{c.emoji}</span>{t(c.key as 'nav.cat_uni')}
+                  <Icon name={c.icon} size={15} aria-hidden="true" />{t(c.key as 'nav.cat_uni')}
                 </button>
               ))}
             </div>
