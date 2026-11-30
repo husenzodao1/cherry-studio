@@ -14,7 +14,7 @@ import { useLearner } from '@/web/offline/learner'
 import { allowNotifications, canNotify, DEFAULT_NOTIFY, readNotify, writeNotify, type NotifyPrefs } from '@/web/offline/notify'
 import { usePlan } from '@/web/plans'
 import { CrownSpin } from '@/web/components/CrownSpin'
-import { TEXT_SIZES, THEMES, usePrefs } from '@/web/prefs'
+import { CALM_THEMES, isDarkTheme, THEMES, usePrefs } from '@/web/prefs'
 import { SITE } from '@/web/site'
 import { INBOX, useConsultant } from '@/web/components/SupportWatch'
 import { aiReady } from '@/web/offline/mahliyo'
@@ -62,18 +62,19 @@ function ThemePicker() {
   const prefs = usePrefs()
   const { t } = prefs
   const [open, setOpen] = useState(false)
+  const boyBlue = prefs.mode === 'boy' && !CALM_THEMES.includes(prefs.theme)
   return (
     <div className={`glass theme-box${open ? ' is-open' : ''}`}>
       <button type="button" className="theme-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {/* the swatch shows the look in use now (boys' mode has its own colours over light or dark) */}
-        <span className={`theme-swatch theme-swatch-sm ${prefs.mode === 'boy' ? 'swatch-current' : `swatch-${prefs.theme}`}`} aria-hidden="true" />
-        <span className="grow"><span className="eyebrow" style={{ display: 'block' }}>{t('settings.theme')}</span>{t(`theme.${prefs.mode === 'boy' ? (prefs.theme === 'dark' || prefs.theme === 'dusk' ? 'dark' : 'light') : prefs.theme}`)}</span>
+        {/* the swatch shows the look in use now (boys' mode keeps its blue over the older palettes) */}
+        <span className={`theme-swatch theme-swatch-sm ${boyBlue ? 'swatch-current' : `swatch-${prefs.theme}`}`} aria-hidden="true" />
+        <span className="grow"><span className="eyebrow" style={{ display: 'block' }}>{t('settings.theme')}</span>{t(`theme.${boyBlue ? (isDarkTheme(prefs.theme) ? 'dark' : 'light') : prefs.theme}`)}</span>
         <Icon name="down" size={18} className="theme-chevron" />
       </button>
       <div className="theme-drawer">
         <div className="themes" role="radiogroup" aria-label={t('settings.theme')}>
-          {/* boys' mode has its own colours: only light or dark */}
-          {THEMES.filter((m) => prefs.mode !== 'boy' || m === 'light' || m === 'dark').map((m, i) => (
+          {/* boys' mode: light, dark and the calm palettes (the older palettes are girls' colours) */}
+          {THEMES.filter((m) => prefs.mode !== 'boy' || m === 'light' || m === 'dark' || CALM_THEMES.includes(m)).map((m, i) => (
             <button key={m} type="button" role="radio" aria-checked={prefs.theme === m} className="theme-pick" style={{ ['--i' as string]: i }}
               onClick={() => { prefs.set({ theme: m }); setTimeout(() => setOpen(false), 260) }}>
               <span className={`theme-swatch swatch-${m}`} aria-hidden="true" />
@@ -91,6 +92,7 @@ function LanguagePicker() {
   const prefs = usePrefs()
   const { t } = prefs
   const [open, setOpen] = useState(false)
+  const boyBlue = prefs.mode === 'boy' && !CALM_THEMES.includes(prefs.theme)
   return (
     <div className={`glass theme-box${open ? ' is-open' : ''}`}>
       <button type="button" className="theme-head" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -183,18 +185,6 @@ export default function Settings() {
         {native ? <Notifications /> : null}
         <LanguagePicker />
         <ThemePicker />
-        <div className="glass card-pad stack" style={{ gap: 10 }}>
-          <span className="eyebrow">{t('settings.text_size')}</span>
-          <div className="segmented text-sizes" role="radiogroup" aria-label={t('settings.text_size')}>
-            {TEXT_SIZES.map((s) => (
-              <button key={s.key} type="button" role="radio" aria-checked={prefs.textScale === s.scale} aria-pressed={prefs.textScale === s.scale}
-                aria-label={`${t('settings.text_size')} ${s.scale === 1 ? '2' : '1'}`} onClick={() => prefs.set({ textScale: s.scale })}>
-                {/* only "Aa", in the size it gives */}
-                <span className={`text-aa text-aa-${s.key}`} aria-hidden="true">Aa</span>
-              </button>
-            ))}
-          </div>
-        </div>
         {/* security and privacy, together in one place: the account's 2FA, the PIN lock (in the app), the privacy policy */}
         <div className="stack" style={{ gap: 8 }}>
           <span className="eyebrow" style={{ paddingInline: 6 }}>{t('settings.security')}</span>

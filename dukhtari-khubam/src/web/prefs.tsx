@@ -5,8 +5,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { DEFAULT_STRINGS, isRtl, LOCALES, type Locale, type UiKey } from './i18n'
 import { BOY_STRINGS } from './locales/boy'
 
-/** Peach (the default), white, dark and three more colour themes; "dusk" is a dark one. */
-export const THEMES = ['peach', 'light', 'dark', 'sakura', 'mint', 'dusk'] as const
+/** Peach (the default), white, dark, three more colour themes ("dusk" is a dark one) and five calm minimal palettes. */
+export const THEMES = ['peach', 'light', 'dark', 'sakura', 'mint', 'dusk', 'lavanda', 'rosy', 'sage', 'indigo', 'graphite'] as const
+/** the calm palettes: one flat accent; they keep their colours in boys' mode too */
+export const CALM_THEMES: readonly Theme[] = ['lavanda', 'rosy', 'sage', 'indigo', 'graphite']
 export type Theme = (typeof THEMES)[number]
 export const isDarkTheme = (t: Theme) => t === 'dark' || t === 'dusk'
 
@@ -29,14 +31,11 @@ interface PrefsApi extends Prefs {
   setCms: (cms: { strings?: Record<string, string>; help?: PrefsApi['help'] }) => void
 }
 
-// standard look: the Peach theme and the smallest text size
+// standard look: the Sage palette and one text size (the small one; there is no choice of size)
 export const MIN_TEXT_SCALE = 0.9
-/** The two text sizes offered: small (the standard) and medium. */
-export const TEXT_SIZES = [{ key: 'small', scale: 0.9 }, { key: 'medium', scale: 1 }] as const
-const snapScale = (x: number) => (Number(x) >= 0.95 ? 1 : 0.9)
 // a new phone starts in Russian; Tajik and the other languages are one tap away (sign-in screen, settings)
-const DEFAULTS: Prefs = { locale: 'ru', theme: 'peach', textScale: MIN_TEXT_SCALE, mode: null }
-const VERSION = 3
+const DEFAULTS: Prefs = { locale: 'ru', theme: 'sage', textScale: MIN_TEXT_SCALE, mode: null }
+const VERSION = 4
 const KEY = 'dk.prefs'
 /** letters only Tajik has (a Tajik text, not a Russian one) */
 const TAJIK_LETTERS = /[ҳқҷғӣӯҲҚҶҒӢӮ]/
@@ -45,15 +44,14 @@ const PrefsContext = createContext<PrefsApi | null>(null)
 function read(): Prefs {
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) ?? '{}')
-    const { locale, theme, textScale, mode } = { ...DEFAULTS, ...stored }
+    const { locale, theme, mode } = { ...DEFAULTS, ...stored }
     return {
       // Arabic was removed: such settings (and any unknown one) return to the default language
       locale: LOCALES.includes(locale) ? locale : DEFAULTS.locale,
-      // white was the standard theme before version 3: such settings move to the new standard, Peach
-      theme: (THEMES as readonly string[]).includes(theme) && !(theme === 'light' && (stored.v ?? 0) < VERSION) ? theme : DEFAULTS.theme,
-      // settings saved before version 2 carried the old default size (1): move it to the new default
-      // only two sizes now: any older value goes to the nearer one
-      textScale: snapScale((stored.v ?? 0) >= 2 ? textScale : textScale === 1 ? DEFAULTS.textScale : textScale),
+      // the earlier standard themes (white before version 3, Peach before version 4) move to the new standard, Sage
+      theme: (THEMES as readonly string[]).includes(theme) && !((theme === 'light' || theme === 'peach') && (stored.v ?? 0) < VERSION) ? theme : DEFAULTS.theme,
+      // one text size for everyone
+      textScale: MIN_TEXT_SCALE,
       mode: mode === 'girl' || mode === 'boy' ? mode : null
     }
   } catch {

@@ -19,7 +19,6 @@ import { useQueryParam } from '@/web/useQueryParam'
 import { emojify } from '@/web/components/Emoji'
 
 // the same two sizes as in the settings: small and medium
-const SCALES = [0.9, 1]
 
 export default function LessonPage() {
   return <Suspense fallback={<Loading />}><Lesson /></Suspense>
@@ -27,7 +26,7 @@ export default function LessonPage() {
 
 function Lesson() {
   const id = useQueryParam('id')
-  const { t, textScale, set } = usePrefs()
+  const { t } = usePrefs()
   const { open: openPlans } = usePlan()
   const { bundle, loading } = useContent()
   const { progress, readLesson, completeLesson, toggleBookmark } = useLearner()
@@ -91,10 +90,6 @@ function Lesson() {
         <span className="spacer" />
         <button type="button" className="icon-btn" aria-pressed={saved} aria-label={saved ? t('action.saved') : t('action.save')} onClick={() => toggleBookmark(id)}>
           <Icon name="bookmark" fill={saved ? 'currentColor' : 'none'} />
-        </button>
-        <button type="button" className="icon-btn" aria-label={t('action.text_size')}
-          onClick={() => set({ textScale: SCALES[(SCALES.indexOf(textScale) + 1) % SCALES.length] ?? 1 })}>
-          <span style={{ fontWeight: 600, fontSize: 15 }} aria-hidden="true">Aa</span>
         </button>
       </header>
 

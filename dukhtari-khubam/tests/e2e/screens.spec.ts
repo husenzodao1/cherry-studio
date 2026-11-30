@@ -48,11 +48,12 @@ test.describe('main screens of a signed-in learner', () => {
     expect(errors).toEqual([])
   })
 
-  test('settings: Mahliyo AI first in the list, Support last just above signing out', async ({ page, server: _, errors }) => {
+  test('settings: Mahliyo AI first in the main list, Support last just above signing out', async ({ page, server: _, errors }) => {
     await signedIn(page)
     await page.route('**/api/v1/mahliyo/status', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ready: true }) }))
     await page.goto('/settings')
-    const rows = page.locator('.menu .menu-row')
+    // the security group (2FA, privacy) is a list of its own above it
+    const rows = page.locator('.menu').filter({ hasText: 'Маҳлиё AI' }).locator('.menu-row')
     await expect(rows.first()).toContainText('Маҳлиё AI')
     const names = await rows.allInnerTexts()
     const support = names.findIndex((n) => n.includes('Дастгирӣ'))
@@ -64,7 +65,7 @@ test.describe('main screens of a signed-in learner', () => {
   test('rating the app: a sheet with five faces and a comment, then a thank-you', async ({ page, server, errors }) => {
     await signedIn(page)
     await page.goto('/settings')
-    await page.locator('.rate-box').first().click()
+    await page.locator('.menu-row', { hasText: 'Ба барнома баҳо диҳед' }).click()
     const sheet = page.locator('.rate-sheet')
     await expect(sheet).toBeVisible()
     await expect(sheet.locator('.rate-face')).toHaveCount(5)
@@ -84,10 +85,10 @@ test.describe('main screens of a signed-in learner', () => {
     expect(errors).toEqual([])
   })
 
-  test('profile: the faint signature is there, nothing written over the photo', async ({ page, server: _, errors }) => {
+  test('profile: nothing written over or behind the photo', async ({ page, server: _, errors }) => {
     await signedIn(page)
     await page.goto('/profile')
-    await expect(page.locator('.studio-ghost')).toBeAttached()
+    await expect(page.locator('.studio-ghost')).toHaveCount(0)
     await expect(page.locator('.studio-arc')).toHaveCount(0)
     await expect(page.locator('#splash')).toBeHidden({ timeout: 10_000 })
     await page.screenshot({ path: 'test-results/profile.png' })
@@ -250,11 +251,11 @@ test('the crown is worn with a plan only; the profile names the plan beside Life
     await page.goto(path)
     await expect(page.locator('#splash')).toBeHidden({ timeout: 10_000 })
     await expect(page.locator('.avatar-crowned').first()).toBeVisible()
-    await expect(page.locator('.avatar-crown')).toHaveCount(0)
+    await expect(page.locator('.avatar-badge')).toHaveCount(0)
   }
   await expect(page.locator('.plan-pill')).toHaveText('LifeHub')
 
-  // Premium: the crown, slipped to the left of the head and tilted, and "LifeHub Premium"
+  // Premium: a small crown badge on the photo, and "LifeHub Premium"
   const json = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
   const user = { id: '00000000-0000-0000-0000-0000000000cd', aud: 'authenticated', role: 'authenticated', email: 'm@gmail.com', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' }
   const b = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url')
@@ -266,10 +267,8 @@ test('the crown is worn with a plan only; the profile names the plan beside Life
   for (const path of ['/', '/profile']) {
     await page.goto(path)
     await expect(page.locator('#splash')).toBeHidden({ timeout: 10_000 })
-    const crown = page.locator('.avatar-crown').first()
-    await expect(crown).toBeVisible()
-    await expect.poll(() => crown.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(300)
-    await expect.poll(() => crown.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).b)).toBeLessThan(-0.3)
+    // a small flat crown badge on the photo (no 3D crown)
+    await expect(page.locator('.avatar-badge svg').first()).toBeVisible()
   }
   await expect(page.locator('.plan-pill')).toHaveText('LifeHubPremium')
   await page.locator('.profile-head').screenshot({ path: 'test-results/profile-premium.png' })

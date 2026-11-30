@@ -33,17 +33,15 @@ test('the Workspace: locked without Premium (the plans open); with it, a lecture
   await page.route('**/api/v1/me/workspace/done', (r) => { docs[0].status = 'ready'; docs[0].chunks = 1; return r.fulfill(json({ ok: true })) })
   await page.route('**/api/v1/me/workspace/remove', (r) => { docs.splice(0); return r.fulfill(json({ ok: true })) })
 
-  // from the settings
-  await page.goto('/settings')
+  // its own screen (the settings no longer list it; Mahliyo's attach sheet leads to it)
+  await page.goto('/workspace')
   await expect(page.locator('#splash')).toBeHidden({ timeout: 10_000 })
-  await page.getByRole('link', { name: /Фазои донишҷӯ/ }).click()
   await expect(page).toHaveURL(/\/workspace\/?$/)
   // without Premium: locked, and its button opens the plans
   await expect(page.locator('.ws-locked')).toContainText('Фазои донишҷӯ — дар Premium')
   await page.locator('.ws-locked .btn').click()
   await expect(page.locator('.pw-over')).toBeVisible()
   await page.keyboard.press('Escape')
-  await page.goBack().catch(() => undefined)
 
   allowed = true
   await page.goto('/workspace')
